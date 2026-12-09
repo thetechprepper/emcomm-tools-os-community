@@ -1,7 +1,7 @@
 # EmComm Tools  Regression Tests 
 
-- **Build**: ETC R7 Build 38
-- **Date**: 19 November 2026
+- **Build**: ETC R7.1 Build 2
+- **Date**: 9 December 2026
 
 ## First Login
 
@@ -93,7 +93,8 @@
 * [ ] wwv
 
 ## Reticulum
-  * Python 3.11.17
+  * [ ] rnsd version pinned to 1.6.0
+  * [ ] Python 3.11.17
   * [ ] Blueprints
     * [ ] Rnode
     * [ ] Packet
