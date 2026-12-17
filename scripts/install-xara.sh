@@ -1,7 +1,7 @@
 #!/bin/bash
 # Author  : Gaston Gonzalez
 # Date    : 26 October 2026
-# Updated : 9 November 2026
+# Updated : 13 December 2026
 # Purpose : Build xara from user-provided source tarball
 set -e
 trap 'last_command=$current_command; current_command=$BASH_COMMAND' DEBUG
@@ -46,6 +46,10 @@ fi
 
 et-log "Compiling ${APP} ${VERSION}..."
 cd "${APP}"
+
+# VarAC requires a modem that reports VARA HF 4.9.1 or higher. xara reports
+# 4.9.0. Only change the version string returned by the VERSION command.
+sed -i 's|VERSION VARA HF v4.9.0|VERSION VARA HF v4.9.1|' crates/xara/src/station/hf.rs
 
 # We only need Rust during the Cubic build.
 # Source the install in root's home directory.

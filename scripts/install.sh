@@ -2,7 +2,7 @@
 #
 # Author  : Gaston Gonzalez
 # Date    : 16 March 2024
-# Updated : 26 October 2026
+# Updated : 13 December 2026
 # Purpose : Main installer for EmComm Tools Community (ETC)
 
 . ./env.sh
@@ -144,6 +144,9 @@ exitIfNotRoot
 # Install Rust (root-only) and the xara modem
 ./install-rust.sh
 ./install-xara.sh
+
+# Install VarAC (uses the xara modem)
+./install-varac.sh
 
 # Install Veracrypt
 #./install-veracrypt.sh

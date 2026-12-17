@@ -2,7 +2,7 @@
 #
 # Author   : Gaston Gonzalez
 # Date     : 6 November 2024
-# Updated  : 9 November 2026
+# Updated  : 13 December 2026
 # Purpose  : Configures the system for a specific mode of operation
 
 # Use a simple text file to save the state of the last mode selected
@@ -18,6 +18,7 @@ MODE_ID_BBS_CLIENT="bbs-client"
 MODE_ID_BBS_CLIENT2="bbs-client2" 
 MODE_ID_BBS_SERVER="bbs-server" 
 MODE_ID_CHAT_CLIENT="chat-chattervox" 
+MODE_ID_VARAC="varac" 
 MODE_ID_PACKET_DIGIPEATER="packet-digipeater" 
 MODE_ID_WINLINK_ARDOP="winlink-ardop" 
 MODE_ID_WINLINK_MERCURY="winlink-mercury" 
@@ -191,6 +192,11 @@ options+=("${MODE_ID_BBS_CLIENT}" "BBS Client (Paracon)")
 options+=("${MODE_ID_BBS_CLIENT2}" "BBS Client (QtTermTCP)")
 options+=("${MODE_ID_BBS_SERVER}" "BBS Server (LinBPQ)")
 options+=("${MODE_ID_CHAT_CLIENT}" "Chat (chattervox)")
+
+if [[ -e "/opt/varac/VarAC" && -e "/opt/xara/bin/xara" ]]; then
+  options+=("${MODE_ID_VARAC}" "Chat over HF (VarAC with xara HF)")
+fi
+
 options+=("${MODE_ID_PACKET_DIGIPEATER}" "Packet Digipeater")
 options+=("${MODE_ID_TIME_WWV}" "Sync clock to WWV")
 
@@ -323,6 +329,12 @@ if [ $exit_status -eq 0 ]; then
       start_and_wait_for_service et-service-direwolf-simple
       et-log "Starting chattervox"
       et-chattervox start
+    ;;
+    ${MODE_ID_VARAC})
+      et-log "Using xara-hf-500 as the modem. VarAC uses 500 Hz by default."
+      start_and_wait_for_service et-service-xara-hf-500
+      et-log "Starting VarAC"
+      et-varac start
     ;;
     ${MODE_ID_PACKET_DIGIPEATER})
       systemctl --user start et-service-direwolf-packet-digipeater
