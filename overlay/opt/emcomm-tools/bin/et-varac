@@ -1,0 +1,90 @@
+#!/bin/bash
+#
+# Author  : doodlecomms
+# Date    : 13 December 2026
+# Purpose : Wrapper script for starting VarAC with PnP support
+#
+# Preconditions
+# 1. Supported radio and audio interface are connected and properly detected
+# 2. The xara HF modem is started via et-mode
+#
+# Postconditions
+# 1. VarAC callsign and grid updated
+# 2. VarAC started
+. /opt/emcomm-tools/bin/et-common
+
+# VarAC is installed read-only under /opt. VarAC keeps its database, logs
+# and settings in the directory named by VARAC_RUST_CONFIG_DIR.
+export VARAC_RUST_CONFIG_DIR="${HOME}/.local/share/VarAC"
+
+# Connect to the xara modem on startup instead of waiting for the user to
+# press the Connect Modem button.
+export VARAC_RUST_AUTOCONNECT=1
+
+usage() {
+  echo "usage: $(basename $0) <command>"
+  echo "  start           - Update config and start VarAC"
+  echo "  update-config   - Update config"
+}
+
+if [ $# -ne 1 ]; then
+  usage
+  exit 1
+fi
+
+notify_user() {
+  notify-send \
+   -t 5000 \
+   --app-name="EmComm Tools" \
+   "$1"
+}
+
+start() {
+
+  # Ensure that we have a pre-initialized CAT control connection for select radios
+  prime_rigctld_conn
+
+  update-config && /opt/varac/VarAC &
+}
+
+update-config() {
+
+    VARAC_CONF_FILE="${VARAC_RUST_CONFIG_DIR}/VarAC.ini"
+
+    if [[ ! -e ${VARAC_CONF_FILE} ]]; then
+      et-log "${VARAC_CONF_FILE} does not exist. Creating it from template."
+      cp -r -v /etc/skel/.local/share/VarAC ${HOME}/.local/share
+    fi
+
+    [ -z "$ET_USER_CONFIG" ] && ET_USER_CONFIG="${HOME}/.config/emcomm-tools/user.json"
+
+    # Update configuration with current callsign and grid
+    CALLSIGN=$(cat ${ET_USER_CONFIG} | jq -r .callsign)
+    GRID=$(et-system-info grid)
+
+    if [ "${CALLSIGN}" = "N0CALL" ]; then
+      notify_user "Can't start VarAC. No callsign set. Run: et-user."
+      exit 1
+    fi
+
+    # VarAC writes its configuration with DOS line endings (\r\n). Keep them.
+    # Match on '=' so that MycallPrefix and MycallSuffix are not changed.
+    sed -i "s|^Mycall=.*|Mycall=${CALLSIGN}\r|" ${VARAC_CONF_FILE}
+    sed -i "s|^MyLocator=.*|MyLocator=${GRID}\r|" ${VARAC_CONF_FILE}
+
+    et-log "Updated VarAC configuration with user callsign '${CALLSIGN}' and grid: '${GRID}'"
+}
+
+case $1 in
+  start)
+    start
+    ;;
+  update-config)
+    update-config
+    ;;
+  *)
+    echo "Invalid command."
+    usage
+    exit 1
+  ;;
+esac
