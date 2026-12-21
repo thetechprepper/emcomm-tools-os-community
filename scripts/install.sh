@@ -2,7 +2,7 @@
 #
 # Author  : Gaston Gonzalez
 # Date    : 16 March 2024
-# Updated : 26 October 2026
+# Updated : 18 December 2026
 # Purpose : Main installer for EmComm Tools Community (ETC)
 
 . ./env.sh
@@ -140,6 +140,9 @@ exitIfNotRoot
 
 # Offline Multimedia (DVD)
 ./install-media-player.sh
+
+# Offline E-books (EPUB)
+./install-foliate.sh
 
 # Install Rust (root-only) and the xara modem
 ./install-rust.sh

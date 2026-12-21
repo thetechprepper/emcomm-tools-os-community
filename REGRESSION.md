@@ -200,6 +200,7 @@
 ## Multimedia
 
 * [ ] VLC & DVD playback
+* [ ] Foliate opens an `.epub` file from the file manager
 
 ## Documentation
 
