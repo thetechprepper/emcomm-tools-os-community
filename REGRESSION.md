@@ -1,7 +1,7 @@
 # EmComm Tools  Regression Tests 
 
-- **Build**: ETC R7.1 Build 2
-- **Date**: 9 December 2026
+- **Build**: ETC R7.1 Build 4
+- **Date**: 28 December 2026
 
 ## First Login
 
