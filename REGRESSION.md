@@ -125,6 +125,13 @@
 * [ ] bbs-client2 (xara-hf: 500)
 * [ ] DigiRig Lite & winlink-xara-hf (2300)
 
+## VarAC
+
+* [ ] varac (xara-hf: 500)
+* [ ] VarAC callsign and grid updated on start
+* [ ] VarAC connects to xara (VARA HF v4.9.1)
+* [ ] et-kill-all stops VarAC
+
 ## VARA
 
 * [ ] et-radio => DigiRig Lite
