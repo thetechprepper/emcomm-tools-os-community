@@ -45,11 +45,12 @@ CWD_DIR=$(pwd)
 
 cd "${ET_SRC_DIR}"
 
-[[ ! -e ${GIT_WORKSPACE} ]] && git clone ${GIT_URL} ${GIT_WORKSPACE}
+# Shallow clone to avoid downloading historical blobs
+[[ ! -e "${GIT_WORKSPACE}" ]] && \
+  git clone --depth 1 --branch "${GIT_TAG}" "${GIT_URL}" "${GIT_WORKSPACE}"
 
-cd ${GIT_WORKSPACE}
-# Shallow clone this repo as there is ~157 MB historical blobs
-git clone --depth 1 --branch "${GIT_TAG}" "${GIT_URL}" "${GIT_WORKSPACE}"
+cd "${GIT_WORKSPACE}"
+git checkout "${GIT_TAG}"
 
 et-log "Patching source..."
 
