@@ -2,7 +2,7 @@
 #
 # Author  : Gaston Gonzalez
 # Date    : 16 March 2024
-# Updated : 26 October 2026
+# Updated : 31 Decemeber 2026
 # Purpose : Main installer for EmComm Tools Community (ETC)
 
 . ./env.sh
@@ -147,3 +147,7 @@ exitIfNotRoot
 
 # Install Veracrypt
 #./install-veracrypt.sh
+
+# Install Data2g and dependencies
+./install-data2g.sh
+./install-et-miniaudio.sh
