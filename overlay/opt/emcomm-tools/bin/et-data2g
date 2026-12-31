@@ -1,0 +1,50 @@
+#!/bin/bash
+#
+# Author  : Gaston Gonzalez
+# Date    : 31 December 2026
+# Purpose : Wrapper script for starting Data2G
+#
+# Preconditions:
+# 1. Supported radio and audio interface are connected and properly detected
+#
+# Postconditions:
+# 1. Audio settings updated
+# 2. data2g-host modem started
+source /opt/emcomm-tools/bin/et-common
+
+# Ensure we have an EmComm Tools audio device connected and detected.
+if [[ -e /dev/et-audio ]]; then
+
+  # Check that this device was properly tagged with the ET_AUDIO 
+  # environment variable with a udev rule
+  APLAY_OUT=$(arecord -l | grep ET_AUDIO)
+  if [[ $? -eq 0 ]]; then
+    # Configure ALSA settings for sound card
+    /opt/emcomm-tools/bin/et-audio update-config
+  else
+    echo -e "${RED}No ET_AUDIO device detected.${NC}"
+    exit 1
+  fi
+else
+  echo -e "${RED}No ET_AUDIO device plugged in.${NC}"
+  exit 1
+fi
+
+[[ -z "${ET_USER_CONFIG}" ]] && ET_USER_CONFIG="${HOME}/.config/emcomm-tools/user.json"
+
+CALLSIGN=$(cat ${ET_USER_CONFIG} | jq -r .callsign)
+
+INPUT_DEVICE=$(et-miniaudio | jq .input_index)
+OUTPUT_DEVICE=$(et-miniaudio | jq .output_index)
+
+et-log "Starting et-data2g for ${CALLSIGN} using audio input: ${INPUT_DEVICE} and output: ${OUTPUT_DEVICE}"
+
+DATA2G_AUDIO_BACKEND=ALSA \
+  data2g-host \
+  --mycall ${CALLSIGN} \
+  --input-device ${INPUT_DEVICE} \
+  --output-device ${OUTPUT_DEVICE} \
+  --rig \
+  --rig-model 2 \
+  --rig-device localhost:4532 \
+  --ptt-method cat
