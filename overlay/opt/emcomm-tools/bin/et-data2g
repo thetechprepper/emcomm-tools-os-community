@@ -2,6 +2,7 @@
 #
 # Author  : Gaston Gonzalez
 # Date    : 31 December 2026
+# Updated : 1 January 2027
 # Purpose : Wrapper script for starting Data2G
 #
 # Preconditions:
@@ -47,4 +48,5 @@ DATA2G_AUDIO_BACKEND=ALSA \
   --rig \
   --rig-model 2 \
   --rig-device localhost:4532 \
-  --ptt-method cat
+  --ptt-method cat \
+  --log-dir "${HOME}/.local/share/emcomm-tools/data2g"
