@@ -2,7 +2,7 @@
 #
 # Author   : Gaston Gonzalez
 # Date     : 12 November 2024
-# Updated  : 27 October 2026
+# Updated  : 31 December 2026
 # Purpose  : Stops all EmComm Tools soundcard-based services (i.e. modems)
 #            and radio applications to ensure a clean start for the next mode.
 
@@ -23,7 +23,9 @@ stop_all_services() {
   systemctl --user stop et-service-winlink-packet
   systemctl --user stop et-service-winlink-native-packet
   systemctl --user stop et-service-winlink-telnet
-  systemctl --user stop et-service-winlink-xara-hf.service
+  systemctl --user stop et-service-winlink-xara-hf
+  systemctl --user stop et-service-winlink-data2g
+
   systemctl --user stop et-service-ardop
   systemctl --user stop et-service-direwolf-300
   systemctl --user stop et-service-direwolf-9600
@@ -60,6 +62,11 @@ stop_all_services() {
   # Stop xara with a sledge hammer
   pkill et-xara
   pkill xara
+
+  # Stop the Data2G modem
+  systemctl --user stop et-service-data2g
+  pkill et-data2g
+  pkill data2g-host
 
   stop_pat
 }
