@@ -1,7 +1,7 @@
 # EmComm Tools  Regression Tests 
 
-- **Build**: ETC R7.1 Build 4
-- **Date**: 28 December 2026
+- **Build**: ETC R7.1 Build 6
+- **Date**: 1 January 2027
 
 ## First Login
 
@@ -135,7 +135,12 @@
 ## Mercury HF
 
 * [ ] et-mode Mercury HF (Winlink)
-* [ ] et-mercury-stats
+* [ ] et-mercury-stats (TODO: fix; format changed)
+
+## Data2G
+
+* [ ] et-mode Data2G (Winlink)
+* [ ] BBS Client 2
 
 ## Security
 

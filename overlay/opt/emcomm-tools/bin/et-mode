@@ -107,6 +107,7 @@ select_term_mode () {
   term_mode+=("1200" "1200 baud (default for VHF/UHF)")
   term_mode+=("9600" "9600 baud (VHF/UHF)")
   term_mode+=("300" "300 baud (HF)")
+  term_mode+=("data2g" "Data2G (HF)")
   term_mode+=("mercury" "Mercury (HF)")
 
   # Only allow VARA terminal modes when using QtTermTCP
@@ -270,6 +271,11 @@ if [ $exit_status -eq 0 ]; then
         ;;
         "300")
           start_and_wait_for_service et-service-direwolf-300
+        ;;
+        "data2g")
+          sed -i "s|^VARAFM=.*|VARAFM=0|g" ${QTTERMTCP_CONF_FILE}
+          sed -i "s|^VARAHF=.*|VARAHF=1|g" ${QTTERMTCP_CONF_FILE}
+          start_and_wait_for_service et-service-data2g
         ;;
         "vara-fm")
           sed -i "s|^VARAFM=.*|VARAFM=1|g" ${QTTERMTCP_CONF_FILE}
