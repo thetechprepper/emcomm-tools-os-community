@@ -2,7 +2,7 @@
 #
 # Author  : Gaston Gonzalez
 # Date    : 4 November 2024
-# Updated : 27 October 2026
+# Updated : 31 December 2026
 # Purpose : Wrapper script for starting YAAC with PnP support
 #
 # Preconditions:
@@ -29,6 +29,7 @@ usage() {
   echo "    start-xara-fm       - Start Pat Winlink in xara FM mode"
   echo "    start-xara-hf       - Start Pat Winlink in xara HF mode"
   echo "    start-mercury-hf    - Start Pat Winlink in Mercury HF mode"
+  echo "    start-data2g        - Start Pat Winlink in Data2G mode"
   echo "    start-telnet        - Start Pat Winlink in telnet mode"
 }
 
@@ -138,6 +139,17 @@ start_xara_hf() {
   ${CMD}
 }
 
+start_data2g() {
+ 
+  # Use the same VARA HF config 
+  update_config vara-hf
+
+  CMD="pat http"
+  et-log "Starting Pat with: ${CMD}"
+
+  ${CMD}
+}
+
 start_mercury_hf() {
  
   update_config mercury-hf
@@ -194,6 +206,9 @@ update_config () {
     xara-hf)
       PAT_CONF_FILE_TEMPLATE=/opt/emcomm-tools/conf/template.d/winlink/config.vara-hf.json
       ;;
+    data2g)
+      PAT_CONF_FILE_TEMPLATE=/opt/emcomm-tools/conf/template.d/winlink/config.vara-hf.json
+      ;;
     mercury-hf)
       PAT_CONF_FILE_TEMPLATE=/opt/emcomm-tools/conf/template.d/winlink/config.vara-hf.json
       ;;
@@ -231,6 +246,9 @@ case $1 in
     ;;
   start-xara-hf)
     start_xara_hf
+    ;;
+  start-data2g)
+    start_data2g
     ;;
   start-mercury-hf)
     start_mercury_hf

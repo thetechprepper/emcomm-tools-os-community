@@ -1,0 +1,19 @@
+# Author  : Gaston Gonzalez
+# Date    : 31 December 2026
+# Purpose : User systemd unit file for EmComm Tools Winlink over Data2G
+#
+# Usage: 
+#  Check status       : systemctl --user status et-service-winlink-data2g
+#  Start service      : systemctl --user start et-service-winlink-data2g
+#  Stop service       : systemctl --user stop et-service-winlink-data2g
+#  Reload this config : systemctl --user daemon-reload
+
+[Unit]
+Description=EmComm Tools Winlink Data2G service
+
+[Service]
+ExecStart=/opt/emcomm-tools/bin/et-winlink start-data2g
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
